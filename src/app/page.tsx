@@ -390,11 +390,11 @@ export default function Home() {
             </div>
 
             <div className="pt-4 flex flex-col sm:flex-col items-center sm:items-start gap-4">
-              <a href="mailto:okeyootieno@outlook.com" className="flex items-center gap-3 text-slate-200 hover:text-white transition-colors">
+              <a href="mailto:info@mauriceokeyo.com" className="flex items-center gap-3 text-slate-200 hover:text-white transition-colors">
                 <span className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl sm:rounded-2xl bg-[#3C6B1F] text-white flex items-center justify-center shadow-sm">
                   <MarkerMail size={18} className="rotate-2" />
                 </span>
-                <span className="text-xs sm:text-sm font-medium tracking-wide">okeyootieno@outlook.com</span>
+                <span className="text-xs sm:text-sm font-medium tracking-wide">info@mauriceokeyo.com</span>
               </a>
               <a href="mailto:motieno@kawikenya.com" className="flex items-center gap-3 text-slate-200 hover:text-white transition-colors">
                 <span className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl sm:rounded-2xl bg-slate-800 text-white flex items-center justify-center shadow-sm border border-slate-600">
@@ -409,8 +409,8 @@ export default function Home() {
                 <span className="text-xs sm:text-sm font-medium tracking-wide">github.com/Okeyo-pixel</span>
               </a>
               
-              {/* ABSTRACT CORP. LOGO & CONTACT REDIRECT */}
-              <a href="https://wa.me/254721833147" target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 sm:gap-4 text-slate-200 transition-colors group mt-2 max-w-sm">
+              {/* ABSTRACT CORP. LOGO & ABSTRACT ENERGY REDIRECT */}
+              <a href="https://energy.mauriceokeyo.com" target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 sm:gap-4 text-slate-200 transition-colors group mt-2 max-w-sm">
                 <div className="relative w-10 h-10 sm:w-11 sm:h-11 flex items-center justify-center rounded-full overflow-hidden shrink-0">
                   <div className="absolute inset-0 bg-[#3C6B1F]/30 opacity-70 group-hover:opacity-100 transition-opacity duration-500 blur-sm" />
                   <img src="/company-logo.png" alt="Abstract Corp Logo" className="relative w-full h-full object-contain drop-shadow-lg transition-transform duration-500 group-hover:scale-105" />
@@ -418,7 +418,7 @@ export default function Home() {
                 <span className="text-xs sm:text-sm font-medium tracking-wide">
                   <span className="inline-block group-hover:hidden transition-all duration-300">ABSTRACT CORP.</span>
                   <span className="hidden group-hover:inline-block text-[9px] sm:text-[11px] text-emerald-400 italic font-bold tracking-wider drop-shadow-md transition-all duration-300 leading-tight">
-                    Passionate about building the future? Connect on WhatsApp to learn how you can be a part of our growing vision.
+                    Explore Abstract Energy (energy.mauriceokeyo.com) — our live energy auditing &amp; M&amp;V division.
                   </span>
                 </span>
               </a>
@@ -778,7 +778,7 @@ export default function Home() {
                   </div>
                 </div>
 
-                {/* PROJECT 3: NEW ML PROJECT */}
+                {/* PROJECT 3: ML PROJECT */}
                 <a href="https://github.com/Okeyo-pixel/Rainfall-Prediction-Classifier" target="_blank" rel="noopener noreferrer" className="space-y-3 group block cursor-pointer">
                   <div className="h-40 sm:h-52 rounded-2xl bg-slate-900 overflow-hidden shadow-md border border-[#3C6B1F]/30 relative">
                     <div className="absolute inset-0 bg-[#3C6B1F]/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-10 flex items-center justify-center backdrop-blur-[2px]">
@@ -1007,7 +1007,7 @@ export default function Home() {
             </ul>
           </div>
 
-          {/* COLUMN 3: NEW CERTIFICATIONS SECTION */}
+          {/* COLUMN 3: CERTIFICATIONS SECTION */}
           <div className="space-y-4">
             <h3 className="font-black text-base sm:text-lg uppercase tracking-wider text-emerald-300 flex items-center gap-2">
               <MarkerCertificate size={24} className="rotate-2 sm:w-7 sm:h-7" /> Certifications
@@ -1027,7 +1027,7 @@ export default function Home() {
               </li>
               <li>
                 <a href="https://coursera.org/verify/FA7NLCDQ0UHA" target="_blank" rel="noopener noreferrer" className="block p-2 sm:p-3 rounded-2xl bg-[#1b2f0e] border border-[#3C6B1F]/40 hover:bg-[#3C6B1F]/40 transition-colors group">
-                  <strong className="block text-white uppercase tracking-wide group-hover:text-emerald-300 transition-colors">Solar Energy & Electrical Design</strong>
+                  <strong className="block text-white uppercase tracking-wide group-hover:text-emerald-300 transition-colors">Solar Energy &amp; Electrical Design</strong>
                   <span className="text-[10px] sm:text-xs text-emerald-300 font-semibold uppercase tracking-widest block mt-1">Univ. at Buffalo • Coursera</span>
                 </a>
               </li>
@@ -1046,8 +1046,8 @@ export default function Home() {
               <MarkerMail size={24} className="-rotate-1 sm:w-7 sm:h-7" /> Contact
             </h3>
             <div className="p-5 sm:p-6 rounded-3xl bg-[#1b2f0e] border border-[#3C6B1F]/50 space-y-4 shadow-xl">
-              <a href="mailto:okeyootieno@outlook.com" className="flex items-center gap-2 text-xs sm:text-sm font-semibold hover:underline text-emerald-300 tracking-wide truncate">
-                <MarkerMail size={16} /> okeyootieno@outlook.com
+              <a href="mailto:info@mauriceokeyo.com" className="flex items-center gap-2 text-xs sm:text-sm font-semibold hover:underline text-emerald-300 tracking-wide truncate">
+                <MarkerMail size={16} /> info@mauriceokeyo.com
               </a>
               <a href="https://wa.me/254721833147" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 text-xs sm:text-sm font-semibold hover:underline text-emerald-300 tracking-wide truncate">
                 <MarkerWhatsapp size={16} /> +254 721 833 147
@@ -1056,7 +1056,7 @@ export default function Home() {
                 <MarkerGithub size={16} /> github.com/Okeyo-pixel
               </a>
               
-              {/* REPLACED BUTTON: Now triggers the Inquiry Modal */}
+              {/* Triggers the Inquiry Modal */}
               <button
                 onClick={openInquiryModal}
                 className="mt-4 w-full py-2.5 sm:py-3 rounded-xl sm:rounded-2xl bg-[#3C6B1F] hover:bg-[#2d5217] text-white font-bold text-[10px] sm:text-xs uppercase tracking-widest flex items-center justify-center gap-2 transition-colors border border-emerald-400/30 shadow-md"
