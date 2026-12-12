@@ -88,13 +88,90 @@ const MarkerWhatsapp = ({ size = 24, className = "" }) => (
   </svg>
 );
 
+// TODO: replace with the real LinkedIn profile URL before merging.
+const LINKEDIN_URL = "https://www.linkedin.com/in/REPLACE-WITH-YOUR-LINKEDIN-HANDLE";
+const LINKEDIN_LABEL = "LinkedIn";
+// CV PDF served from /public (space in the filename is URL-encoded).
+const CV_URL = "/MAURICE%20CV.pdf";
+
+const NAV_LINKS = [
+  { href: "#introduction", label: "Intro" },
+  { href: "#experience", label: "Experience" },
+  { href: "#responsibilities", label: "Responsibilities" },
+  { href: "#services", label: "Services" },
+  { href: "#projects", label: "Projects" },
+  { href: "#skills", label: "Skills" },
+];
+
+const TOOL_GROUPS = [
+  { label: "Energy Modeling & Analysis", tools: ["DesignBuilder", "EnergyPlus", "eQUEST", "Excel"] },
+  { label: "Geospatial & CAD", tools: ["ArcGIS", "AutoCAD"] },
+  { label: "Data, ML & AI", tools: ["Python", "Scikit-Learn", "Apache Airflow", "LangChain"] },
+  { label: "Web", tools: ["Next.js", "React"] },
+];
+
+type Project = { title: string; desc: string; img: string; alt: string; href?: string };
+
+// NOTE: images are stock photos for now (see NEXT_STEPS.md) - replace with real project photos.
+const PROJECTS: Project[] = [
+  {
+    title: "Con Edison & Willdan M&V",
+    desc: "100+ pre- and post-installation Measurement & Verification inspections for multifamily building incentive programs.",
+    img: "https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=700&q=80",
+    alt: "Con Edison and Willdan M&V inspections",
+  },
+  {
+    title: "Vasudev Heights EPRA IGA",
+    desc: "Supported an EPRA Investment-Grade Audit evaluating commercial facility energy-efficiency measures and ROI.",
+    img: "https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=700&q=80",
+    alt: "Vasudev Heights EPRA Investment-Grade Audit",
+  },
+  {
+    title: "HVAC Automation Agent",
+    desc: "A Python, LangChain and Gemini computer-vision agent that extracts and structures HVAC motor specifications from nameplate photos.",
+    img: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=700&q=80",
+    alt: "HVAC Automation Agent",
+  },
+  {
+    title: "KPLC Tariff & Load Models",
+    desc: "A spreadsheet-based KPLC modeling tool that lets facilities forecast energy and penalty savings without a full investment-grade audit.",
+    img: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=700&q=80",
+    alt: "KPLC tariff and load models",
+  },
+  {
+    title: "Rainfall Classifier ML",
+    desc: "An end-to-end weather classification pipeline in Python using Scikit-Learn, Random Forest and Logistic Regression.",
+    img: "https://images.unsplash.com/photo-1515694346937-94d85e41e6f0?auto=format&fit=crop&w=700&q=80",
+    alt: "Rainfall Prediction ML Model",
+    href: "https://github.com/Okeyo-pixel/Rainfall-Prediction-Classifier",
+  },
+  {
+    title: "Juja Urban Sprawl GIS",
+    desc: "BSc dissertation at the University of Nairobi on the effects of urban sprawl in Juja Sub-County.",
+    img: "https://images.unsplash.com/photo-1526778548025-fa2f459cd5c1?auto=format&fit=crop&w=700&q=80",
+    alt: "Juja Sub-County Urban Sprawl GIS",
+  },
+];
+
+const MarkerLinkedin = ({ size = 24, className = "" }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className={className}>
+    <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z" />
+    <rect x="2" y="9" width="4" height="12" />
+    <circle cx="4" cy="4" r="2" />
+  </svg>
+);
+
+const MarkerDownload = ({ size = 24, className = "" }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className={className}>
+    <path d="M12 3v12" />
+    <path d="M7 11l5 5 5-5" />
+    <path d="M4 20h16" />
+  </svg>
+);
+
 export default function Home() {
-  // Modal & Verification State
-  const [isModalOpen, setIsModalOpen] = useState(false);
-  const [num1, setNum1] = useState(0);
-  const [num2, setNum2] = useState(0);
-  const [captchaAnswer, setCaptchaAnswer] = useState("");
-  const [captchaError, setCaptchaError] = useState(false);
+  // Mobile navigation state
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   // Inquiry Form State
   const [isInquiryModalOpen, setIsInquiryModalOpen] = useState(false);
@@ -108,27 +185,6 @@ export default function Home() {
       v.play().catch((err) => console.log("Autoplay waiting for user interaction:", err));
     });
   }, []);
-
-  // Handlers for Verification Modal
-  const openVerificationModal = () => {
-    setNum1(Math.floor(Math.random() * 10) + 1);
-    setNum2(Math.floor(Math.random() * 10) + 1);
-    setCaptchaAnswer("");
-    setCaptchaError(false);
-    setIsModalOpen(true);
-  };
-
-  const closeVerificationModal = () => {
-    setIsModalOpen(false);
-  };
-
-  const handleVerify = () => {
-    if (parseInt(captchaAnswer) === num1 + num2) {
-      window.location.href = "https://drive.google.com/drive/folders/19hzr56sl5uWyzMdoh3gCOGyoQ3ypmw-6";
-    } else {
-      setCaptchaError(true);
-    }
-  };
 
   // Handlers for Inquiry Modal
   const openInquiryModal = () => {
@@ -191,55 +247,6 @@ export default function Home() {
           </filter>
         </defs>
       </svg>
-
-      {/* =====================================================================
-          HUMAN VERIFICATION MODAL
-      ===================================================================== */}
-      {isModalOpen && (
-        <div className="fixed inset-0 bg-black/60 backdrop-blur-sm z-[100] flex items-center justify-center p-4">
-          <div className="bg-[#14230a] border border-[#3C6B1F] rounded-3xl p-6 sm:p-8 max-w-md w-full shadow-2xl text-slate-100">
-            <h3 className="font-black text-xl sm:text-2xl uppercase tracking-wider text-emerald-300 mb-4">
-              Human Verification Required
-            </h3>
-            <p className="text-sm sm:text-base text-slate-300 font-light mb-6 tracking-wide">
-              Please solve this simple math problem to access the project portfolio.
-            </p>
-            <div className="mb-6">
-              <label className="block text-xs sm:text-sm font-bold uppercase tracking-widest text-emerald-400 mb-2">
-                What is {num1} + {num2}?
-              </label>
-              <input
-                type="number"
-                value={captchaAnswer}
-                onChange={(e) => setCaptchaAnswer(e.target.value)}
-                onKeyDown={(e) => e.key === 'Enter' && handleVerify()}
-                className="w-full bg-[#1b2f0e] border border-[#3C6B1F] rounded-xl px-4 py-3 text-white focus:outline-none focus:ring-2 focus:ring-emerald-500/50"
-                placeholder="Enter your answer"
-                autoFocus
-              />
-              {captchaError && (
-                <p className="text-red-400 text-[10px] sm:text-xs mt-2 uppercase tracking-wider font-semibold">
-                  Incorrect answer. Please try again.
-                </p>
-              )}
-            </div>
-            <div className="flex gap-3 sm:gap-4">
-              <button
-                onClick={closeVerificationModal}
-                className="flex-1 px-3 sm:px-5 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-bold text-[10px] sm:text-xs uppercase tracking-widest transition-colors"
-              >
-                Cancel
-              </button>
-              <button
-                onClick={handleVerify}
-                className="flex-1 px-3 sm:px-5 py-3 rounded-xl bg-[#3C6B1F] hover:bg-[#2d5217] text-white font-bold text-[10px] sm:text-xs uppercase tracking-widest transition-colors border border-emerald-500/30"
-              >
-                Verify & Open
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
 
       {/* =====================================================================
           INQUIRY CONTACT MODAL
@@ -322,30 +329,62 @@ export default function Home() {
                 Maurice Okeyo
               </span>
               <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-emerald-300">
-                Junior Energy Engineer
+                Energy Engineer
               </span>
             </div>
           </a>
 
           <nav className="hidden lg:flex items-center gap-4 text-xs font-bold uppercase tracking-widest text-slate-200">
-            <a href="#introduction" className="hover:text-emerald-400 transition-colors">Intro</a>
-            <a href="#experience" className="hover:text-emerald-400 transition-colors">Experience</a>
-            <a href="#responsibilities" className="hover:text-emerald-400 transition-colors">Responsibilities</a>
-            <a href="#services" className="hover:text-emerald-400 transition-colors">Services</a>
-            <a href="#projects" className="hover:text-emerald-400 transition-colors">Projects</a>
-            <a href="#skills" className="hover:text-emerald-400 transition-colors">Skills</a>
+            {NAV_LINKS.map((l) => (
+              <a key={l.href} href={l.href} className="hover:text-emerald-400 transition-colors">{l.label}</a>
+            ))}
           </nav>
 
           <div className="flex items-center gap-2 sm:gap-3">
-            <button
-              onClick={openVerificationModal}
+            <a
+              href={CV_URL}
+              download
               className="px-3 py-2 sm:px-5 sm:py-2.5 rounded-xl sm:rounded-2xl bg-[#3C6B1F] hover:bg-[#2d5217] text-white font-bold text-[10px] sm:text-xs uppercase tracking-widest transition-all flex items-center gap-2 shadow-md border border-emerald-500/30"
             >
-              <MarkerFolder size={16} className="-rotate-3" />
-              <span>View Portfolio</span>
+              <MarkerDownload size={16} />
+              <span>Download CV</span>
+            </a>
+            <button
+              type="button"
+              onClick={() => setIsMenuOpen((o) => !o)}
+              aria-label={isMenuOpen ? "Close menu" : "Open menu"}
+              aria-expanded={isMenuOpen}
+              aria-controls="mobile-menu"
+              className="lg:hidden w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-slate-800 hover:bg-slate-700 border border-[#3C6B1F]/60 text-white flex items-center justify-center shrink-0 transition-colors"
+            >
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" aria-hidden="true">
+                {isMenuOpen ? (
+                  <path d="M5 5 L19 19 M19 5 L5 19" />
+                ) : (
+                  <path d="M4 7 H20 M4 12 H20 M4 17 H20" />
+                )}
+              </svg>
             </button>
           </div>
         </div>
+
+        {isMenuOpen && (
+          <nav
+            id="mobile-menu"
+            className="lg:hidden absolute top-full inset-x-0 bg-[#14230a] border-b border-[#3C6B1F]/40 rounded-b-2xl shadow-xl px-4 sm:px-6 py-3 flex flex-col text-xs font-bold uppercase tracking-widest text-slate-200"
+          >
+            {NAV_LINKS.map((l) => (
+              <a
+                key={l.href}
+                href={l.href}
+                onClick={() => setIsMenuOpen(false)}
+                className="py-3 border-b border-[#3C6B1F]/30 last:border-b-0 hover:text-emerald-400 transition-colors"
+              >
+                {l.label}
+              </a>
+            ))}
+          </nav>
+        )}
       </header>
 
       {/* =====================================================================
@@ -396,31 +435,17 @@ export default function Home() {
                 </span>
                 <span className="text-xs sm:text-sm font-medium tracking-wide">info@mauriceokeyo.com</span>
               </a>
-              <a href="mailto:motieno@kawikenya.com" className="flex items-center gap-3 text-slate-200 hover:text-white transition-colors">
-                <span className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl sm:rounded-2xl bg-slate-800 text-white flex items-center justify-center shadow-sm border border-slate-600">
-                  <MarkerBriefcase size={18} className="-rotate-2" />
-                </span>
-                <span className="text-xs sm:text-sm font-medium tracking-wide">motieno@kawikenya.com</span>
-              </a>
               <a href="https://github.com/Okeyo-pixel" target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 text-slate-200 hover:text-white transition-colors">
                 <span className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl sm:rounded-2xl bg-slate-800 text-white flex items-center justify-center shadow-sm border border-slate-600">
                   <MarkerGithub size={18} className="rotate-3" />
                 </span>
                 <span className="text-xs sm:text-sm font-medium tracking-wide">github.com/Okeyo-pixel</span>
               </a>
-              
-              {/* ABSTRACT CORP. LOGO & ABSTRACT ENERGY REDIRECT */}
-              <a href="https://energy.mauriceokeyo.com" target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 sm:gap-4 text-slate-200 transition-colors group mt-2 max-w-sm">
-                <div className="relative w-10 h-10 sm:w-11 sm:h-11 flex items-center justify-center rounded-full overflow-hidden shrink-0">
-                  <div className="absolute inset-0 bg-[#3C6B1F]/30 opacity-70 group-hover:opacity-100 transition-opacity duration-500 blur-sm" />
-                  <img src="/company-logo.png" alt="Abstract Corp Logo" className="relative w-full h-full object-contain drop-shadow-lg transition-transform duration-500 group-hover:scale-105" />
-                </div>
-                <span className="text-xs sm:text-sm font-medium tracking-wide">
-                  <span className="inline-block group-hover:hidden transition-all duration-300">ABSTRACT CORP.</span>
-                  <span className="hidden group-hover:inline-block text-[9px] sm:text-[11px] text-emerald-400 italic font-bold tracking-wider drop-shadow-md transition-all duration-300 leading-tight">
-                    Explore Abstract Energy (energy.mauriceokeyo.com) — our live energy auditing &amp; M&amp;V division.
-                  </span>
+              <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 text-slate-200 hover:text-white transition-colors">
+                <span className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl sm:rounded-2xl bg-slate-800 text-white flex items-center justify-center shadow-sm border border-slate-600">
+                  <MarkerLinkedin size={18} className="-rotate-2" />
                 </span>
+                <span className="text-xs sm:text-sm font-medium tracking-wide">{LINKEDIN_LABEL}</span>
               </a>
             </div>
           </div>
@@ -528,12 +553,28 @@ export default function Home() {
             <div className="space-y-4 sm:space-y-5 pt-2 text-left">
               <div className="grid grid-cols-1 sm:grid-cols-12 rounded-3xl bg-[#1b2f0e]/90 backdrop-blur-sm text-white shadow-xl overflow-hidden border border-[#3C6B1F]/60">
                 <div className="sm:col-span-4 h-[140px] sm:min-h-[160px] bg-slate-900 relative">
+                  <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=600&q=80" alt="RLHF and AI model evaluation" className="w-full h-full object-cover" />
+                </div>
+                <div className="sm:col-span-8 p-5 sm:p-6 space-y-2 flex flex-col justify-center min-w-0">
+                  <h3 className="font-bold text-sm sm:text-lg text-white uppercase tracking-wide break-words">
+                    RLHF Specialist &amp; AI Trainer — Outlier | Mindrift | Cloudworkers | Handshake AI
+                  </h3>
+                  <p className="text-[10px] sm:text-xs font-bold uppercase tracking-widest text-emerald-300">Dec 2025 – Present</p>
+                  <p className="text-[11px] sm:text-sm text-slate-200 font-light leading-relaxed tracking-wide">
+                    Evaluate, red-team and fine-tune large language models using RLHF across STEM, coding and reasoning domains. Build structured prompt-engineering frameworks and benchmark model outputs for factual accuracy, logical rigor and safety alignment.
+                  </p>
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-12 rounded-3xl bg-[#1b2f0e]/90 backdrop-blur-sm text-white shadow-xl overflow-hidden border border-[#3C6B1F]/60">
+                <div className="sm:col-span-4 h-[140px] sm:min-h-[160px] bg-slate-900 relative">
                   <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=600&q=80" alt="Kawi Kenya Energy Engineering" className="w-full h-full object-cover" />
                 </div>
                 <div className="sm:col-span-8 p-5 sm:p-6 space-y-2 flex flex-col justify-center">
                   <h3 className="font-bold text-sm sm:text-lg text-white uppercase tracking-wide">
-                    Junior Energy Engineer — Kawi Kenya Ltd
+                    Energy Engineer — Kawi Kenya Ltd
                   </h3>
+                  <p className="text-[10px] sm:text-xs font-bold uppercase tracking-widest text-emerald-300">Mar 2025 – Present</p>
                   <p className="text-[11px] sm:text-sm text-slate-200 font-light leading-relaxed tracking-wide">
                     Engineered data pipelines for processing utility interval data and field parameters, conducting systematic M&amp;V inspections to ensure compliance with stringent Con Edison (NY) incentive program requirements. Executed thermodynamic load analyses and HVAC baseline calculations utilizing DesignBuilder, directly supporting the delivery of robust EPRA Investment Grade and ASHRAE Level II audit reports for commercial properties like Vasudev Heights.
                   </p>
@@ -548,6 +589,7 @@ export default function Home() {
                   <h3 className="font-bold text-sm sm:text-lg text-white uppercase tracking-wide">
                     Assistant Land Surveyor — Opiyo Land Surveyors&apos; Ltd
                   </h3>
+                  <p className="text-[10px] sm:text-xs font-bold uppercase tracking-widest text-emerald-300">Jun 2024 – Mar 2025</p>
                   <p className="text-[11px] sm:text-sm text-slate-200 font-light leading-relaxed tracking-wide">
                     Conducted high-precision cadastral, topographical, and sectional property surveys, ensuring strict compliance with regional spatial standards. Engineered robust data visualization workflows utilizing AutoCAD and ArcGIS to translate complex geospatial and topographical datasets into actionable mapping models.
                   </p>
@@ -739,7 +781,7 @@ export default function Home() {
                       <path d="M 20 95 A 80 80 0 0 1 55 32" fill="none" stroke="#3C6B1F" strokeWidth="26" strokeLinecap="round" />
                     </svg>
                     <span className="absolute bottom-1 font-black text-3xl sm:text-4xl tracking-tighter text-white">
-                      5+ Projects
+                      6 Projects
                     </span>
                   </div>
                   <span className="text-[10px] sm:text-xs font-bold uppercase tracking-widest text-emerald-300 mt-1">
@@ -748,55 +790,41 @@ export default function Home() {
                 </div>
               </div>
 
-              {/* PROJECT CARDS: 3 COLUMNS */}
-              <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 sm:gap-8 mt-8">
-                {/* PROJECT 1 */}
-                <div className="space-y-3">
-                  <div className="h-40 sm:h-52 rounded-2xl bg-slate-900 overflow-hidden shadow-md border border-[#3C6B1F]/30">
-                    <img src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=700&q=80" alt="Vasudev Heights & Con Edison M&V" className="w-full h-full object-cover rounded-2xl" />
-                  </div>
-                  <div className="flex items-center">
-                    <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-[#3C6B1F] text-white font-black text-lg sm:text-xl flex items-center justify-center shrink-0 shadow-md z-10 border border-emerald-400/40">01</div>
-                    <div className="rounded-r-2xl bg-[#1b2f0e] text-white py-2 sm:py-3 px-4 sm:px-5 -ml-3 flex-1 shadow border border-l-0 border-[#3C6B1F]/40">
-                      <p className="font-bold text-xs sm:text-sm uppercase tracking-wide">Vasudev Heights IGA</p>
-                      <p className="text-[10px] sm:text-[11px] text-slate-300 font-light tracking-wide truncate">EPRA Investment Grade Audit</p>
+              {/* PROJECT CARDS */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6 sm:gap-8 mt-8">
+                {PROJECTS.map((p, i) => {
+                  const num = String(i + 1).padStart(2, "0");
+                  const inner = (
+                    <>
+                      <div className="h-40 sm:h-52 rounded-2xl bg-slate-900 overflow-hidden shadow-md border border-[#3C6B1F]/30 relative">
+                        {p.href && (
+                          <div className="absolute inset-0 bg-[#3C6B1F]/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-10 flex items-center justify-center backdrop-blur-[2px]">
+                            <span className="bg-[#14230a] text-emerald-300 font-bold text-xs uppercase tracking-widest px-4 py-2 rounded-xl border border-emerald-500/50 flex items-center gap-2 shadow-xl">
+                              <MarkerGithub size={16} /> View on GitHub
+                            </span>
+                          </div>
+                        )}
+                        <img src={p.img} alt={p.alt} className="w-full h-full object-cover rounded-2xl group-hover:scale-105 transition-transform duration-500" />
+                      </div>
+                      <div className="flex items-start">
+                        <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-[#3C6B1F] text-white font-black text-lg sm:text-xl flex items-center justify-center shrink-0 shadow-md z-10 border border-emerald-400/40">{num}</div>
+                        <div className="rounded-r-2xl bg-[#1b2f0e] text-white py-2 sm:py-3 px-4 sm:px-5 -ml-3 flex-1 min-w-0 shadow border border-l-0 border-[#3C6B1F]/40 group-hover:border-emerald-500/50 transition-colors">
+                          <p className="font-bold text-xs sm:text-sm uppercase tracking-wide group-hover:text-emerald-300 transition-colors">{p.title}</p>
+                          <p className="text-[10px] sm:text-[11px] text-slate-300 font-light tracking-wide leading-relaxed mt-1">{p.desc}</p>
+                        </div>
+                      </div>
+                    </>
+                  );
+                  return p.href ? (
+                    <a key={p.title} href={p.href} target="_blank" rel="noopener noreferrer" className="space-y-3 group block cursor-pointer">
+                      {inner}
+                    </a>
+                  ) : (
+                    <div key={p.title} className="space-y-3 group">
+                      {inner}
                     </div>
-                  </div>
-                </div>
-
-                {/* PROJECT 2 */}
-                <div className="space-y-3">
-                  <div className="h-40 sm:h-52 rounded-2xl bg-slate-900 overflow-hidden shadow-md border border-[#3C6B1F]/30">
-                    <img src="https://images.unsplash.com/photo-1526778548025-fa2f459cd5c1?auto=format&fit=crop&w=700&q=80" alt="Juja Sub-County Urban Sprawl GIS" className="w-full h-full object-cover rounded-2xl" />
-                  </div>
-                  <div className="flex items-center">
-                    <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-[#3C6B1F] text-white font-black text-lg sm:text-xl flex items-center justify-center shrink-0 shadow-md z-10 border border-emerald-400/40">02</div>
-                    <div className="rounded-r-2xl bg-[#1b2f0e] text-white py-2 sm:py-3 px-4 sm:px-5 -ml-3 flex-1 shadow border border-l-0 border-[#3C6B1F]/40">
-                      <p className="font-bold text-xs sm:text-sm uppercase tracking-wide">Juja Urban Sprawl GIS</p>
-                      <p className="text-[10px] sm:text-[11px] text-slate-300 font-light tracking-wide truncate">UoN Spatial Research</p>
-                    </div>
-                  </div>
-                </div>
-
-                {/* PROJECT 3: ML PROJECT */}
-                <a href="https://github.com/Okeyo-pixel/Rainfall-Prediction-Classifier" target="_blank" rel="noopener noreferrer" className="space-y-3 group block cursor-pointer">
-                  <div className="h-40 sm:h-52 rounded-2xl bg-slate-900 overflow-hidden shadow-md border border-[#3C6B1F]/30 relative">
-                    <div className="absolute inset-0 bg-[#3C6B1F]/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-10 flex items-center justify-center backdrop-blur-[2px]">
-                      <span className="bg-[#14230a] text-emerald-300 font-bold text-xs uppercase tracking-widest px-4 py-2 rounded-xl border border-emerald-500/50 flex items-center gap-2 shadow-xl">
-                        <MarkerGithub size={16} /> View on GitHub
-                      </span>
-                    </div>
-                    <img src="https://images.unsplash.com/photo-1515694346937-94d85e41e6f0?auto=format&fit=crop&w=700&q=80" alt="Rainfall Prediction ML Model" className="w-full h-full object-cover rounded-2xl group-hover:scale-105 transition-transform duration-500" />
-                  </div>
-                  <div className="flex items-center">
-                    <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-slate-800 text-emerald-300 font-black text-lg sm:text-xl flex items-center justify-center shrink-0 shadow-md z-10 border border-[#3C6B1F] group-hover:bg-[#3C6B1F] group-hover:text-white transition-colors">03</div>
-                    <div className="rounded-r-2xl bg-[#1b2f0e] text-white py-2 sm:py-3 px-4 sm:px-5 -ml-3 flex-1 shadow border border-l-0 border-[#3C6B1F]/40 group-hover:border-emerald-500/50 transition-colors">
-                      <p className="font-bold text-xs sm:text-sm uppercase tracking-wide group-hover:text-emerald-300 transition-colors">Rainfall Classifier ML</p>
-                      <p className="text-[10px] sm:text-[11px] text-slate-300 font-light tracking-wide truncate">Scikit-Learn • Random Forest</p>
-                    </div>
-                  </div>
-                </a>
-
+                  );
+                })}
               </div>
 
             </div>
@@ -880,7 +908,7 @@ export default function Home() {
       </section>
 
       {/* =====================================================================
-          SLIDE 7: TECHNICAL SKILLS + BAR CHART
+          SLIDE 7: TECHNICAL SKILLS + TOOLS
       ===================================================================== */}
       <section
         id="skills"
@@ -922,37 +950,25 @@ export default function Home() {
           </div>
         </div>
 
-        {/* Swipeable Bar Chart for Mobile */}
-        <div className="max-w-4xl mx-auto px-5 sm:px-6 pt-4">
-          <div className="bg-[#14230a] rounded-3xl p-5 sm:p-8 border border-[#3C6B1F]/40 shadow-xl text-slate-100 w-full overflow-x-auto overflow-y-hidden scrollbar-hide">
-            <div className="min-w-[450px] sm:min-w-0">
-              <div className="grid grid-cols-12 items-end gap-2 sm:gap-4 h-52 sm:h-64 pt-6 pb-2 border-b-2 border-[#3C6B1F]/40 relative">
-                <div className="col-span-1 h-full flex flex-col justify-between text-right pr-2 text-[10px] sm:text-xs font-bold text-emerald-300">
-                  <span>100</span><span>75</span><span>50</span><span>25</span><span>0</span>
+        {/* Tools & Technologies */}
+        <div className="max-w-5xl mx-auto px-5 sm:px-6 pt-4">
+          <div className="bg-[#14230a] rounded-3xl p-5 sm:p-8 border border-[#3C6B1F]/40 shadow-xl text-slate-100">
+            <h3 className="font-black text-lg sm:text-2xl uppercase tracking-wider text-emerald-300 mb-5 sm:mb-6 text-center">
+              Tools &amp; Technologies
+            </h3>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
+              {TOOL_GROUPS.map((g) => (
+                <div key={g.label} className="rounded-2xl bg-[#1b2f0e] border border-[#3C6B1F]/40 p-4 sm:p-5">
+                  <p className="text-[10px] sm:text-xs font-bold uppercase tracking-widest text-emerald-400 mb-3">{g.label}</p>
+                  <ul className="flex flex-wrap gap-2">
+                    {g.tools.map((t) => (
+                      <li key={t} className="px-3 py-1.5 rounded-xl bg-[#3C6B1F] border border-emerald-400/30 text-white text-[11px] sm:text-sm font-semibold tracking-wide">
+                        {t}
+                      </li>
+                    ))}
+                  </ul>
                 </div>
-
-                {[
-                  { label: "Audits & M&V", height: "h-[92%]" },
-                  { label: "GIS & Survey", height: "h-[88%]" },
-                  { label: "Energy Model", height: "h-[84%]" },
-                  { label: "AI & ML", height: "h-[85%]" },
-                ].map((bar) => (
-                  <div key={bar.label} className="col-span-2 sm:col-span-2 flex flex-col items-center justify-end h-full mx-auto w-full max-w-[60px] sm:max-w-[90px]">
-                    <div className={`w-full ${bar.height} rounded-t-xl sm:rounded-t-2xl bg-[#3C6B1F] hover:bg-[#2d5217] transition-all shadow-md border border-emerald-400/30`} />
-                  </div>
-                ))}
-              </div>
-
-              <div className="grid grid-cols-12 gap-2 sm:gap-4 pt-3 text-center">
-                <div className="col-span-1" />
-                {[
-                  "Audits & M&V", "GIS & Survey", "Energy Model", "AI & ML",
-                ].map((label) => (
-                  <div key={label} className="col-span-2 font-bold text-[9px] sm:text-xs uppercase tracking-wider text-slate-200">
-                    {label}
-                  </div>
-                ))}
-              </div>
+              ))}
             </div>
           </div>
         </div>
@@ -999,7 +1015,7 @@ export default function Home() {
                 <span className="text-[10px] sm:text-xs text-emerald-300 font-semibold uppercase tracking-widest">Graduate Member</span>
               </li>
               <li className="p-3 sm:p-4 rounded-2xl bg-[#1b2f0e] border border-[#3C6B1F]/40">
-                <strong className="block text-white uppercase tracking-wide">Elimisha Charity Campaign (2019)</strong>
+                <strong className="block text-white uppercase tracking-wide">Elimisha Charity Campaign (2019 to Present)</strong>
                 <span className="text-[10px] sm:text-xs text-slate-300 font-light tracking-wide block mt-1">
                   Partnering with UoN students to improve education access in marginalized communities.
                 </span>
@@ -1037,6 +1053,14 @@ export default function Home() {
                   <span className="text-[10px] sm:text-xs text-emerald-300 font-semibold uppercase tracking-widest block mt-1">L&amp;T EduTech • Coursera</span>
                 </a>
               </li>
+              <li className="block p-2 sm:p-3 rounded-2xl bg-[#1b2f0e] border border-[#3C6B1F]/40">
+                <strong className="block text-white uppercase tracking-wide">Certified Energy Manager</strong>
+                <span className="text-[10px] sm:text-xs text-emerald-300 font-semibold uppercase tracking-widest block mt-1">KAM</span>
+              </li>
+              <li className="block p-2 sm:p-3 rounded-2xl bg-[#1b2f0e] border border-[#3C6B1F]/40">
+                <strong className="block text-white uppercase tracking-wide">Google Data Analytics Professional Certificate</strong>
+                <span className="text-[10px] sm:text-xs text-emerald-300 font-semibold uppercase tracking-widest block mt-1">Google</span>
+              </li>
             </ul>
           </div>
 
@@ -1054,6 +1078,9 @@ export default function Home() {
               </a>
               <a href="https://github.com/Okeyo-pixel" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 text-xs sm:text-sm font-semibold hover:underline text-emerald-300 tracking-wide truncate">
                 <MarkerGithub size={16} /> github.com/Okeyo-pixel
+              </a>
+              <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 text-xs sm:text-sm font-semibold hover:underline text-emerald-300 tracking-wide truncate">
+                <MarkerLinkedin size={16} /> {LINKEDIN_LABEL}
               </a>
               
               {/* Triggers the Inquiry Modal */}
