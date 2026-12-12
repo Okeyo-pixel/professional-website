@@ -91,8 +91,8 @@ const MarkerWhatsapp = ({ size = 24, className = "" }) => (
 // TODO: replace with the real LinkedIn profile URL before merging.
 const LINKEDIN_URL = "https://www.linkedin.com/in/REPLACE-WITH-YOUR-LINKEDIN-HANDLE";
 const LINKEDIN_LABEL = "LinkedIn";
-// CV PDF served from /public (space in the filename is URL-encoded).
-const CV_URL = "/MAURICE%20CV.pdf";
+// CV PDF served from /public.
+const CV_URL = "/Maurice_Okeyo_CV.pdf";
 
 const NAV_LINKS = [
   { href: "#introduction", label: "Intro" },
