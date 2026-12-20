@@ -423,7 +423,7 @@ export default function Home() {
                 </span>
               </div>
               <p className="mt-2 sm:mt-3 text-xs sm:text-base font-bold uppercase tracking-widest text-emerald-300">
-                Energy Engineer | Geospatial Engineer | Certified AI Engineer
+                Energy Engineer | Geospatial Engineer | AI Engineer
               </p>
             </div>
 
@@ -1036,7 +1036,7 @@ export default function Home() {
               </li>
               <li>
                 <a href="https://www.coursera.org/account/accomplishments/verify/0B6ASKTW9HS1" target="_blank" rel="noopener noreferrer" className="block p-2 sm:p-3 rounded-2xl bg-[#1b2f0e] border border-[#3C6B1F]/40 hover:bg-[#3C6B1F]/40 transition-colors group">
-                  <strong className="block text-white uppercase tracking-wide group-hover:text-emerald-300 transition-colors">IBM Certified AI Engineer</strong>
+                  <strong className="block text-white uppercase tracking-wide group-hover:text-emerald-300 transition-colors">Machine Learning with Python (IBM)</strong>
                   <span className="text-[10px] sm:text-xs text-emerald-300 font-semibold uppercase tracking-widest block mt-1">Coursera Credential</span>
                 </a>
               </li>
