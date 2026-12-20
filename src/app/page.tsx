@@ -582,6 +582,21 @@ export default function Home() {
 
               <div className="grid grid-cols-1 sm:grid-cols-12 rounded-3xl bg-[#1b2f0e]/90 backdrop-blur-sm text-white shadow-xl overflow-hidden border border-[#3C6B1F]/60">
                 <div className="sm:col-span-4 h-[140px] sm:min-h-[160px] bg-slate-900 relative">
+                  <img src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=600&q=80" alt="NYOTA youth skills training" className="w-full h-full object-cover" />
+                </div>
+                <div className="sm:col-span-8 p-5 sm:p-6 space-y-2 flex flex-col justify-center min-w-0">
+                  <h3 className="font-bold text-sm sm:text-lg text-white uppercase tracking-wide break-words">
+                    ToT (Trainer of Trainers) &amp; Center Manager — Mpira na Biashara Consultings
+                  </h3>
+                  <p className="text-[10px] sm:text-xs font-bold uppercase tracking-widest text-emerald-300">Apr 2026 – Jun 2026</p>
+                  <p className="text-[11px] sm:text-sm text-slate-200 font-light leading-relaxed tracking-wide">
+                    Trained and supported facilitators to deliver the NYOTA (National Youth Opportunities Towards Advancement) Socio-Emotional Skills Development curriculum, covering workplace behaviour and teamwork. Managed a NYOTA training center: ran daily sessions, kept attendance and training records, and coordinated with the service provider and project staff. Prepared youth beneficiaries for the program&apos;s On-the-Job Experience apprenticeship placements.
+                  </p>
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-12 rounded-3xl bg-[#1b2f0e]/90 backdrop-blur-sm text-white shadow-xl overflow-hidden border border-[#3C6B1F]/60">
+                <div className="sm:col-span-4 h-[140px] sm:min-h-[160px] bg-slate-900 relative">
                   <img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=600&q=80" alt="Geospatial Surveying" className="w-full h-full object-cover" />
                 </div>
                 <div className="sm:col-span-8 p-5 sm:p-6 space-y-2 flex flex-col justify-center">
