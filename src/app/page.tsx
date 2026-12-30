@@ -5,6 +5,14 @@ import React, { useState, useEffect } from "react";
 /* =====================================================================
    CUSTOM HAND-DRAWN MARKER ICONS
 ===================================================================== */
+const MarkerTerminal = ({ size = 24, className = "" }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className={className}>
+    <path d="M2.5 4.5 L21.5 3.5 L20.5 20.5 L3.5 19.5 Z" />
+    <path d="M7 9.5 L10.5 12 L7 14.5" />
+    <path d="M12.5 15.5 L17 15" />
+  </svg>
+);
+
 const MarkerMail = ({ size = 24, className = "" }) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className={className}>
     <path d="M2.5 6.5 L21.5 5.5 L20.5 19.5 L3.5 18.5 Z" />
@@ -445,6 +453,18 @@ export default function Home() {
                   <MarkerLinkedin size={18} className="-rotate-2" />
                 </span>
                 <span className="text-xs sm:text-sm font-medium tracking-wide">{LINKEDIN_LABEL}</span>
+              </a>
+            </div>
+
+            <div className="pt-2 flex justify-center sm:justify-start">
+              <a
+                href="https://portfolio.mauriceokeyo.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-3 rounded-2xl bg-[#3C6B1F] hover:bg-[#2d5217] text-white px-5 py-3 shadow-xl border border-emerald-500/30 transition-colors"
+              >
+                <MarkerTerminal size={20} className="-rotate-2 text-emerald-300 shrink-0" />
+                <span className="text-xs sm:text-sm font-bold tracking-wide text-left">Check out my portfolio and chat with my OK3YO AI</span>
               </a>
             </div>
           </div>
