@@ -123,7 +123,7 @@ type Project = { title: string; desc: string; img: string; alt: string; href?: s
 const PROJECTS: Project[] = [
   {
     title: "Con Edison & Willdan M&V",
-    desc: "100+ pre- and post-installation Measurement & Verification inspections for multifamily building incentive programs.",
+    desc: "Close to 1,000 pre- and post-installation Measurement & Verification inspections for multifamily building incentive programs.",
     img: "https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=700&q=80",
     alt: "Con Edison and Willdan M&V inspections",
   },
@@ -336,7 +336,7 @@ export default function Home() {
                 Maurice Okeyo
               </span>
               <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-emerald-300">
-                Energy Engineer
+                Energy &amp; AI Engineer
               </span>
             </div>
           </a>
@@ -431,7 +431,7 @@ export default function Home() {
                 </span>
               </div>
               <p className="mt-2 sm:mt-3 text-xs sm:text-base font-bold uppercase tracking-widest text-emerald-300">
-                Energy Engineer | Geospatial Engineer | AI Engineer
+                Energy &amp; AI Engineer
               </p>
             </div>
 
@@ -504,12 +504,12 @@ export default function Home() {
             </div>
 
             <p className="text-slate-200 text-sm sm:text-lg font-light leading-relaxed text-left sm:text-justify tracking-wide">
-              &ldquo;Innovative Energy, Geospatial &amp; AI Engineer dedicated to optimizing building performance through comprehensive energy auditing and precise M&amp;V protocols. Adept at translating complex spatial and thermal datasets into actionable conservation strategies, utilizing advanced modeling tools, Building Management Systems (BMS), and Solar PV integration, alongside Apache AI orchestration and machine learning to drive sustainable, automated engineering solutions.&rdquo;
+              &ldquo;Innovative Energy &amp; AI Engineer dedicated to optimizing building performance through comprehensive energy auditing and precise M&amp;V protocols. Adept at translating complex spatial and thermal datasets into actionable conservation strategies, utilizing advanced modeling tools, Building Management Systems (BMS), and Solar PV integration, alongside Apache AI orchestration and machine learning to drive sustainable, automated engineering solutions.&rdquo;
             </p>
 
             <div className="inline-block rounded-xl sm:rounded-2xl bg-slate-900 text-white px-5 sm:px-6 py-2 shadow border border-[#3C6B1F]">
               <span className="font-bold text-xs sm:text-lg tracking-widest uppercase text-emerald-300">
-                As Energy, Spatial &amp; AI Engineer
+                As Energy &amp; AI Engineer
               </span>
             </div>
 

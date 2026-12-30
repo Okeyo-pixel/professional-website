@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Maurice Okeyo | Energy & Geospatial Engineer",
+  title: "Maurice Okeyo | Energy & AI Engineer",
   description:
     "Portfolio of Maurice Okeyo, specializing in Building Energy Audits, M&V, Energy Modeling, and Geospatial Analysis.",
 };
